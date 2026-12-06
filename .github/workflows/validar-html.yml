@@ -1,0 +1,23 @@
+name: Validação do HTML
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar HTML
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Validar index.html
+        run: npm exec --yes --package=html-validate@11.26.0 -- html-validate --preset recommended --rule doctype-style:off index.html
